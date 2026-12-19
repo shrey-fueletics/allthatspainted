@@ -1,0 +1,29 @@
+# All that's painted website
+
+Static website for allthatspainted.com, a studio making story-led murals and wallcoverings. It was migrated off Wix and is built with Astro.
+
+## Standing rules from the owner
+- Never create a file, edit code or config, push, open a PR, or deploy without asking first and getting a yes.
+
+## Commands
+- `npm install`: install dependencies (needs Node 22.23.4 or newer, see `.nvmrc`)
+- `npm run dev`: local preview at http://localhost:4321
+- `npm run build`: build the static site into `dist/`
+
+## Structure
+- `src/pages/`: one file per page. File names match the old Wix URLs (for example `team-3.astro` is /team-3), so existing links and Google results keep working. Don't rename them without adding redirects.
+- `src/content/projects/`: one Markdown file per project. The file name is the URL slug (/projects/<slug>). `category` decides which gallery page lists it: `bespoke-murals`, `patterns`, `kids-mural` or `explorations-and-crafts`. `order` sorts each gallery.
+- `src/content.config.ts`: the project fields, mirroring the Wix CMS "Projects" collection.
+- `src/data/nav.ts`: main menu, footer links, contact email and phone.
+- `src/layouts/BaseLayout.astro`: page shell (head tags, header, footer).
+- `public/`: files served as-is (images go in `public/images/`).
+
+## Hosting
+- Planned host: Cloudflare Pages, deploying from the `main` branch (build command `npm run build`, output `dist`).
+- The domain is registered at GoDaddy, which also runs its DNS. Email uses Google Workspace (MX record), so leave MX records untouched when switching DNS.
+- The contact form must send to info@allthatspainted.com (not connected yet).
+
+## Migration status
+- Done: skeleton with every kept page and all 11 project pages as placeholders.
+- Next: copy text and images from Wix, match the design, connect the contact form, deploy a preview, then switch the domain.
+- Dropped from Wix: the store, /copy-of-projects, /services-4 and /inquiry-services-page.

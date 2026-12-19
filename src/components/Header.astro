@@ -1,0 +1,24 @@
+---
+import { nav } from '../data/nav';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">All that's painted</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.25rem; flex-wrap: wrap; }
+  .brand { font-size: 1.4rem; text-decoration: none; }
+  ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; flex-wrap: wrap; }
+  a { text-decoration: none; font-size: 0.9rem; letter-spacing: 0.04em; }
+  a[aria-current='page'] { text-decoration: underline; }
+</style>

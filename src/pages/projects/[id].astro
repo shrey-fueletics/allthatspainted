@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const details = [
+  ['Location', d.location],
+  ['Scale', d.scale],
+  ['Surface', d.surface],
+  ['Technique', d.technique],
+].filter(([, v]) => v);
+---
+<BaseLayout title={d.title}>
+  <article>
+    <h1>{d.title}</h1>
+    {d.image && <img src={d.image} alt={d.imageAlt ?? d.title} />}
+    <Content />
+    {details.length > 0 && (
+      <dl>
+        {details.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      </dl>
+    )}
+    {d.processImage && (
+      <figure>
+        <img src={d.processImage} alt="" loading="lazy" />
+        {d.processCaption && <figcaption>{d.processCaption}</figcaption>}
+      </figure>
+    )}
+    {d.gallery.length > 0 && (
+      <div class="gallery">
+        {d.gallery.map((src) => <img src={src} alt="" loading="lazy" />)}
+      </div>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+  dt { color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+</style>

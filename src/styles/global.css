@@ -1,0 +1,13 @@
+/* Placeholder styles. The Wix design (fonts, colours, spacing) gets matched in a later step. */
+:root {
+  --ink: #1f1d1a;
+  --paper: #faf8f4;
+  --muted: #6b665e;
+  --max: 1200px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+.placeholder { padding: 4rem 0; color: var(--muted); }
