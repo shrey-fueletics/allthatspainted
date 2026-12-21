@@ -21,9 +21,9 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 ## Hosting
 - Planned host: Cloudflare Pages, deploying from the `main` branch (build command `npm run build`, output `dist`).
 - The domain is registered at GoDaddy, which also runs its DNS. Email uses Google Workspace (MX record), so leave MX records untouched when switching DNS.
-- The contact form must send to info@allthatspainted.com (not connected yet).
+- The contact form posts to `/api/enquiry`, a Cloudflare Pages Function (`functions/api/enquiry.ts`) that emails info@allthatspainted.com through Resend. It only runs on Cloudflare, not in `npm run dev`. Settings in Cloudflare Pages: `RESEND_API_KEY` (secret, required); `TURNSTILE_SECRET_KEY` plus the build variable `PUBLIC_TURNSTILE_SITE_KEY` turn on the spam check; `ENQUIRY_TO` and `ENQUIRY_FROM` are optional.
 
 ## Migration status
 - Done: skeleton with every kept page and all 11 project pages as placeholders.
-- Next: copy text and images from Wix, match the design, connect the contact form, deploy a preview, then switch the domain.
+- Next: copy text and images from Wix, match the design, set up Resend and the contact form settings, deploy a preview, then switch the domain.
 - Dropped from Wix: the store, /copy-of-projects, /services-4 and /inquiry-services-page.
