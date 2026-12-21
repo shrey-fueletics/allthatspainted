@@ -1,12 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-
-const projects = (await getCollection('projects', (p) => p.data.category.includes('kids-mural')))
-  .sort((a, b) => a.data.order - b.data.order);
+import GalleryPage from '../components/GalleryPage.astro';
 ---
-<BaseLayout title="Kids Mural">
-  <h1>Kids Mural</h1>
-  <ProjectGrid projects={projects} />
-</BaseLayout>
+<GalleryPage category="kids-mural" intro="Murals built from a child's world: their favourite stories, their obsessions and their sense of wonder." />

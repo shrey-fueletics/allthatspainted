@@ -1,12 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-
-const projects = (await getCollection('projects', (p) => p.data.category.includes('explorations-and-crafts')))
-  .sort((a, b) => a.data.order - b.data.order);
+import GalleryPage from '../components/GalleryPage.astro';
 ---
-<BaseLayout title="Explorations and Crafts">
-  <h1>Explorations and Crafts</h1>
-  <ProjectGrid projects={projects} />
-</BaseLayout>
+<GalleryPage category="explorations-and-crafts" intro="Experiments beyond paint: weaving, embroidery, gold leaf and other craft techniques brought onto the wall." />

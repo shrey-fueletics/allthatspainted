@@ -1,19 +1,91 @@
 ---
-import { legal, contact } from '../data/nav';
+import { contact, galleries, legal, telHref } from '../data/nav';
+import SocialIcons from './SocialIcons.astro';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="container">
-    <p><a href={`mailto:${contact.email}`}>{contact.email}</a> · <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>
-    <ul>
-      {legal.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-    </ul>
-    <p class="copy">© {year} All that's painted</p>
+<footer class="site-footer band">
+  <div class="top">
+    <a class="brand" href="/" aria-label="All that's painted, home">
+      <img src="/images/site/logo-white.png" alt="" width="36" height="38" />
+      <span>All that's painted</span>
+    </a>
+    <a class="contact-btn" href="/contact-8">Contact</a>
+  </div>
+
+  <div class="grid">
+    <div class="reach">
+      <p>
+        <a href={telHref(contact.phone)}>{contact.phone}</a><br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+      <SocialIcons />
+      <img class="art parrot" src="/images/site/footer-parrot.png" alt="" width="165" height="182" loading="lazy" />
+    </div>
+
+    <div class="cta">
+      <h2>Have a wall with a story?</h2>
+      <p class="italic">Tell us about your space, your idea, or simply what you are imagining.</p>
+      <a class="btn btn-ghost-light" href="/contact-8">Start a conversation</a>
+      <ul class="values">
+        <li>Hand-made<br />in India</li>
+        <li>Collaboration<br />with Indian artisans</li>
+        <li>Thoughtfully<br />designed</li>
+      </ul>
+    </div>
+
+    <div class="art-col" aria-hidden="true">
+      <img class="art peacock" src="/images/site/footer-peacock.png" alt="" width="248" height="290" loading="lazy" />
+    </div>
+  </div>
+
+  <div class="bottom">
+    <nav aria-label="Footer">
+      <ul>
+        {galleries.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+        {legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <p>© {year} All that's painted</p>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid #ddd6cb; margin-top: 4rem; padding-block: 2rem; font-size: 0.85rem; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; }
-  .copy { color: var(--muted); }
+  .site-footer { font-size: 0.9rem; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem); border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .brand img { width: 36px; height: 38px; object-fit: contain; }
+  .brand span { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .contact-btn { border: 1px solid #fff; padding: 0.5rem 0.9rem; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .contact-btn:hover { background: #fff; color: var(--band); }
+
+  .grid { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  .reach { position: relative; min-height: 320px; padding: 1.75rem 2.5rem; border-right: 1px solid rgba(255, 255, 255, 0.22); }
+  .reach p { margin-bottom: 0.5rem; }
+  .reach a { text-decoration: none; }
+  .art { position: absolute; bottom: 0; pointer-events: none; }
+  .parrot { left: 90px; width: 165px; height: auto; }
+  .reach :global(.social) { position: relative; z-index: 1; }
+  .art-col { position: relative; }
+  .peacock { right: 40px; height: 290px; width: auto; }
+
+  .cta { padding: 2.5rem 2rem; text-align: center; }
+  .cta h2 { font-size: clamp(2rem, 3.5vw, 2.6rem); }
+  .cta .italic { font-size: 1.2rem; margin: 0.4rem 0 1.5rem; }
+  .cta .btn { padding-inline: 3.5rem; }
+  .values { list-style: none; margin: 2.5rem auto 0; padding: 0; max-width: 620px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.4; }
+  .values li { padding: 0.4rem; }
+  .values li + li { border-left: 1px solid #fff; }
+
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem); font-size: 0.78rem; }
+  .bottom ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+  .bottom p { margin: 0; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .reach { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); text-align: center; padding-bottom: 1.5rem; }
+    .reach :global(.social) { justify-content: center; }
+    .parrot, .art-col { display: none; }
+    .values { grid-template-columns: 1fr; gap: 0.5rem; }
+    .values li + li { border-left: 0; }
+  }
 </style>

@@ -1,24 +1,121 @@
 ---
 import { nav } from '../data/nav';
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+const inSection = (item: (typeof nav)[number]) =>
+  isCurrent(item.href) || (item.children?.some((c) => isCurrent(c.href)) ?? false) || (item.children && path.startsWith('/projects/'));
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">All that's painted</a>
-    <nav aria-label="Main">
-      <ul>
+    <a class="brand" href="/" aria-label="All that's painted, home">
+      <img src="/images/site/logo.png" alt="" width="40" height="40" />
+      <span>All that's painted</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="visually-hidden">Menu</span>
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path class="l1" d="M3 7h18"></path><path class="l2" d="M3 12h18"></path><path class="l3" d="M3 17h18"></path></svg>
+    </button>
+
+    <nav id="main-nav" class="nav" aria-label="Main">
+      <ul class="menu">
         {nav.map((item) => (
-          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+          item.children ? (
+            <li class="has-sub">
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="projects-menu" data-active={inSection(item) ? '' : undefined}>
+                {item.label}
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+              </button>
+              <ul id="projects-menu" class="submenu">
+                {item.children.map((c) => (
+                  <li><a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          )
         ))}
+        <li class="cta"><a class="btn" href="/contact-8">Enquire</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const sub = header?.querySelector<HTMLButtonElement>('.sub-toggle');
+  const setOpen = (btn: HTMLButtonElement | null | undefined, open: boolean) => btn?.setAttribute('aria-expanded', String(open));
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setOpen(toggle, open);
+    document.body.classList.toggle('menu-open', open);
+  });
+  sub?.addEventListener('click', () => setOpen(sub, sub.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (sub?.getAttribute('aria-expanded') === 'true') { setOpen(sub, false); sub.focus(); }
+    else if (toggle?.getAttribute('aria-expanded') === 'true') { setOpen(toggle, false); document.body.classList.remove('menu-open'); toggle.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    if (sub && !sub.parentElement?.contains(e.target as Node)) setOpen(sub, false);
+  });
+</script>
+
 <style>
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.25rem; flex-wrap: wrap; }
-  .brand { font-size: 1.4rem; text-decoration: none; }
-  ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; flex-wrap: wrap; }
-  a { text-decoration: none; font-size: 0.9rem; letter-spacing: 0.04em; }
-  a[aria-current='page'] { text-decoration: underline; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid #ece7de; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: var(--header-h); }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; object-fit: contain; }
+  .brand span { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+
+  .menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2rem; }
+  .menu > li > a, .sub-toggle {
+    font: 500 0.8rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    color: var(--ink); background: none; border: 0; padding: 0.75rem 0; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .menu > li > a:hover, .sub-toggle:hover, .menu a[aria-current='page'], .sub-toggle[data-active] { color: var(--rust); }
+  .menu .cta .btn { padding: 0.75rem 1.3rem; color: #fff; background: var(--ink); border: 1px solid var(--ink); }
+  .menu .cta .btn:hover { color: var(--ink); background: #fff; }
+
+  .has-sub { position: relative; }
+  .submenu {
+    list-style: none; margin: 0; padding: 0.6rem 0; position: absolute; top: 100%; left: -1.25rem; min-width: 250px;
+    background: #fff; border: 1px solid #ece7de; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .has-sub:hover .submenu, .has-sub:focus-within .submenu, .sub-toggle[aria-expanded='true'] + .submenu { visibility: visible; opacity: 1; transform: none; }
+  .submenu a { display: block; padding: 0.55rem 1.25rem; text-decoration: none; font-size: 0.92rem; }
+  .submenu a:hover, .submenu a[aria-current='page'] { background: var(--cream); color: var(--ink); }
+
+  .menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); cursor: pointer; align-items: center; justify-content: center; margin-right: -10px; }
+
+  @media (max-width: 960px) {
+    .menu-toggle { display: flex; }
+    .nav {
+      position: fixed; inset: var(--header-h) 0 0 0; background: #fff; overflow-y: auto; padding: 1.5rem var(--gutter) 3rem;
+      visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s;
+    }
+    :global(body.menu-open) .nav { visibility: visible; opacity: 1; }
+    :global(body.menu-open) { overflow: hidden; }
+    .menu { flex-direction: column; align-items: stretch; gap: 0; }
+    .menu > li { border-bottom: 1px solid var(--line); }
+    .menu > li > a, .sub-toggle { width: 100%; padding: 1.1rem 0; font-size: 0.9rem; justify-content: space-between; }
+    .submenu { position: static; visibility: visible; opacity: 1; transform: none; box-shadow: none; border: 0; padding: 0 0 0.75rem; display: none; }
+    .sub-toggle[aria-expanded='true'] + .submenu { display: block; }
+    .has-sub:hover .submenu { display: none; }
+    .has-sub:hover .sub-toggle[aria-expanded='true'] + .submenu { display: block; }
+    .submenu a { padding: 0.6rem 1rem; }
+    .menu .cta { border: 0; padding-top: 1.5rem; }
+    .menu .cta .btn { display: block; text-align: center; padding: 1rem; }
+    .menu-toggle path { transform-box: fill-box; transform-origin: center; transition: transform 0.2s, opacity 0.2s; }
+    .menu-toggle[aria-expanded='true'] .l1 { transform: translateY(5px) rotate(45deg); }
+    .menu-toggle[aria-expanded='true'] .l2 { opacity: 0; }
+    .menu-toggle[aria-expanded='true'] .l3 { transform: translateY(-5px) rotate(-45deg); }
+  }
+  @media (max-width: 420px) {
+    .brand span { font-size: 1.3rem; }
+    .brand img { width: 34px; height: 34px; }
+  }
 </style>

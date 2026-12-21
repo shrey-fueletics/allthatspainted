@@ -1,22 +1,89 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contact } from '../data/nav';
+import SocialIcons from '../components/SocialIcons.astro';
+import { contact, telHref, whatsappHref } from '../data/nav';
+const kinds = ['Bespoke mural or wallpaper', 'Hand-embroidered wallpaper', 'Temple mural', 'Woven silk wallcovering', "Kids' mural", 'Not sure yet'];
+const timelines = ['Flexible', 'Within 3 months', '3 to 6 months', 'Later than 6 months'];
 ---
-<BaseLayout title="Contact">
-  <h1>Let's Chat</h1>
-  <p>You can reach out with your requirements to us.</p>
-  <p>Phone: {contact.phone}<br />Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-  <!-- TODO: wire to a form service that emails info@allthatspainted.com -->
-  <form class="placeholder" aria-label="Contact form (not yet connected)">
-    <label>First Name <input name="firstName" /></label>
-    <label>Last Name <input name="lastName" /></label>
-    <label>Email <input name="email" type="email" required /></label>
-    <label>Requirement <textarea name="requirement"></textarea></label>
-    <button type="submit" disabled>Send</button>
-  </form>
+<BaseLayout title="Contact" description="Tell All that's painted about your wall, your space and your story. Call, email, WhatsApp or send an enquiry.">
+  <section class="container wrap">
+    <div class="side">
+      <h1>Let's Chat</h1>
+      <p>Tell us about your space, your idea, or simply what you are imagining. You can also reach out with your requirements directly.</p>
+      <dl>
+        <dt>Phone</dt><dd><a href={telHref(contact.phone)}>{contact.phone}</a></dd>
+        <dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        <dt>WhatsApp</dt><dd><a href={whatsappHref(contact.whatsapp)} target="_blank" rel="noopener">Message us on WhatsApp</a></dd>
+        <dt>Social Media</dt><dd><SocialIcons /></dd>
+      </dl>
+      <div class="next cream">
+        <h2>What happens next</h2>
+        <ol>
+          <li>We read your brief and set up a call.</li>
+          <li>We share ideas, a quote and a timeline.</li>
+          <li>Most projects take 10 to 12 weeks from concept to completion.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TODO: connect to a Cloudflare Pages Function that emails info@allthatspainted.com. Until then, submitting shows a notice. -->
+    <form class="form" method="post" data-unconnected novalidate>
+      <p class="req">Fields marked * are required.</p>
+      <div><label for="fn">First name *</label><input id="fn" name="firstName" autocomplete="given-name" required /></div>
+      <div><label for="ln">Last name *</label><input id="ln" name="lastName" autocomplete="family-name" required /></div>
+      <div><label for="em">Email *</label><input id="em" name="email" type="email" autocomplete="email" required /></div>
+      <div><label for="ph">Phone or WhatsApp</label><input id="ph" name="phone" type="tel" autocomplete="tel" /></div>
+      <div><label for="ci">City</label><input id="ci" name="city" autocomplete="address-level2" /></div>
+      <div><label for="ty">What would you like?</label><select id="ty" name="kind">{kinds.map((k) => <option>{k}</option>)}</select></div>
+      <div><label for="sz">Approximate wall size</label><input id="sz" name="wallSize" placeholder="e.g. 10 ft × 8 ft" /></div>
+      <div><label for="tl">When do you need it?</label><select id="tl" name="timeline">{timelines.map((t) => <option>{t}</option>)}</select></div>
+      <div class="full"><label for="rq">Tell us about your wall and your story *</label><textarea id="rq" name="requirement" rows="6" required></textarea></div>
+      <div class="full"><label for="fi">Photos of the wall or ideas (optional)</label><input id="fi" name="photos" type="file" accept="image/*" multiple /></div>
+      <div class="full submit">
+        <p class="status" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Send</button>
+      </div>
+    </form>
+  </section>
 </BaseLayout>
 
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-unconnected]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = form.querySelector('.status');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    if (status) status.textContent = 'Sorry, this form is not connected yet. Please email info@allthatspainted.com or message us on WhatsApp.';
+  });
+</script>
+
 <style>
-  form { display: grid; gap: 1rem; max-width: 32rem; }
-  label { display: grid; gap: 0.25rem; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 4.5rem); padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5rem); max-width: 1160px; }
+  h1 { font-size: clamp(2.6rem, 5vw, 3.3rem); margin-bottom: 0.9rem; }
+  dl { margin: 1.75rem 0 0; }
+  dt { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+  dd { margin: 0.1rem 0 1.1rem; }
+  .next { margin-top: 2rem; padding: 1.3rem 1.5rem; font-size: 0.9rem; }
+  .next h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .next ol { margin: 0; padding-left: 1.2rem; }
+
+  .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-content: start; }
+  .req, .full { grid-column: 1 / -1; }
+  .req { margin: 0; font-size: 0.82rem; color: var(--muted); }
+  label { display: block; font-size: 0.82rem; margin-bottom: 0.35rem; }
+  input, select, textarea { width: 100%; border: 1px solid #9a948a; background: #fff; padding: 0.75rem; font: 0.9rem var(--sans); color: var(--ink); border-radius: 0; }
+  input[type='file'] { padding: 0.55rem; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--rust); outline-offset: 0; border-color: transparent; }
+  .submit { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .submit .btn { padding-inline: 4rem; }
+  .status { margin: 0; font-size: 0.85rem; flex: 1 1 260px; }
+
+  @media (max-width: 800px) {
+    .wrap { grid-template-columns: 1fr; }
+    .form { grid-template-columns: 1fr; }
+    .submit .btn { width: 100%; }
+  }
 </style>
