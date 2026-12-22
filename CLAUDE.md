@@ -4,6 +4,7 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 
 ## Standing rules from the owner
 - Never create a file, edit code or config, push, open a PR, or deploy without asking first and getting a yes.
+- Push only to a side branch (such as `claude/...`), never to `main`. The owner pulls the branch into their local folder with GitHub Desktop, tests it, then merges to `main` and pushes it themselves. Only `main` goes live.
 
 ## Commands
 - `npm install`: install dependencies (needs Node 22.23.4 or newer, see `.nvmrc`)
