@@ -1,9 +1,29 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// DRAFT for the owner's review.
+import PolicyPage from '../components/PolicyPage.astro';
+import { contact, telHref } from '../data/nav';
 ---
-<BaseLayout title="Accessibility Statement">
-  <div class="narrow section">
-  <h1>Accessibility Statement</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
+<PolicyPage title="Accessibility Statement" updated="22 December 2026" description="How the All that's painted website works for people with disabilities, and how to tell us about a problem.">
+  <p class="lead">We want everyone to be able to explore our work and get in touch with us, including people who use a screen reader, a keyboard, magnification or other assistive technology. We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+
+  <h2>What we have done</h2>
+  <ul>
+    <li>Every page has a clear heading structure and the site's language is set, so screen readers can navigate and pronounce it properly.</li>
+    <li>The whole site can be used with a keyboard, with a visible focus outline and a "Skip to content" link at the top of each page.</li>
+    <li>The menu, the project carousel and the enquiry form work with assistive technology, and every form field has a label.</li>
+    <li>Text and buttons use colours chosen for good contrast.</li>
+    <li>The rotating banner pauses when you hover over it or move into it with the keyboard, and stops moving if your device is set to reduce motion.</li>
+    <li>The site works at any size, from phones to large screens, and when you zoom in.</li>
+  </ul>
+
+  <h2>What we are still improving</h2>
+  <ul>
+    <li>Some photos of our projects have only short, general descriptions. We are writing fuller descriptions for them.</li>
+    <li>Links to Instagram, Facebook and WhatsApp open services run by other companies, whose accessibility is outside our control.</li>
+  </ul>
+
+  <h2>Tell us about a problem</h2>
+  <div class="contact-box">
+    <p>If something on this website is hard to use, or you would like information in another format, please contact us at <a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={telHref(contact.phone)}>{contact.phone}</a>. We aim to reply within 5 working days.</p>
   </div>
-</BaseLayout>
+</PolicyPage>

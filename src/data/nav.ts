@@ -19,8 +19,8 @@ export const nav = [
 export const legal = [
   { label: 'Privacy Policy', href: '/english-privacy-policy' },
   { label: 'Terms & Conditions', href: '/english-terms-conditions' },
-  { label: 'Refund Policy', href: '/english-refund-policy' },
-  { label: 'Shipping Policy', href: '/english-shipping-policy' },
+  { label: 'Cancellations & Refunds', href: '/english-refund-policy' },
+  { label: 'Delivery & Installation', href: '/english-shipping-policy' },
   { label: 'Accessibility Statement', href: '/accessibility-statement' },
 ];
 

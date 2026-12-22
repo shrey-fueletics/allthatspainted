@@ -1,0 +1,30 @@
+---
+// Shared shell for the policy pages: title, last-updated date and readable text styles.
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="narrow section policy">
+    <p class="eyebrow">Last updated {updated}</p>
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .policy { max-width: 780px; }
+  h1 { font-size: clamp(2.2rem, 4.5vw, 3rem); margin: 0.5rem 0 1.75rem; }
+  .policy :global(h2) { font-size: 1.55rem; margin: 2.4rem 0 0.7rem; }
+  .policy :global(h3) { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+  .policy :global(p), .policy :global(li) { font-size: 0.95rem; line-height: 1.75; }
+  .policy :global(ul) { margin: 0 0 1em; padding-left: 1.25rem; }
+  .policy :global(li + li) { margin-top: 0.35rem; }
+  .policy :global(.lead) { font-size: 1.05rem; }
+  .policy :global(.contact-box) { background: var(--cream); padding: 1.25rem 1.5rem; margin-top: 1rem; }
+  .policy :global(.contact-box p:last-child) { margin-bottom: 0; }
+</style>

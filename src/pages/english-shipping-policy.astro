@@ -1,9 +1,34 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// DRAFT for the owner's review. Have a lawyer check it before the site goes live.
+// The URL stays /english-shipping-policy so links to the old Wix page keep working.
+import PolicyPage from '../components/PolicyPage.astro';
+import { contact } from '../data/nav';
 ---
-<BaseLayout title="Shipping Policy">
-  <div class="narrow section">
-  <h1>Shipping Policy</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
+<PolicyPage title="Delivery & Installation Policy" updated="22 December 2026" description="How All that's painted delivers and installs bespoke murals and wallcoverings in India and abroad.">
+  <p class="lead">We do not sell ready-made products online. Every mural and wallcovering is made to order, and its delivery and installation are planned with you as part of the project. Your quote states exactly what is included.</p>
+
+  <h2>Where we deliver</h2>
+  <p>We deliver and install across India. For projects outside India, we arrange delivery case by case, and any customs duties and import taxes are paid by the client.</p>
+
+  <h2>When it arrives</h2>
+  <p>Delivery happens once production is complete and the final payment due before dispatch has been made. We agree a delivery date with you and share the courier details and tracking when the piece is dispatched. Courier timelines are estimates, and we are not responsible for delays caused by the courier.</p>
+
+  <h2>Packing and delivery costs</h2>
+  <p>Wallcoverings are rolled and packed in protective tubes, and panels are packed flat so they arrive safely. Delivery costs are shown in your quote.</p>
+
+  <h2>When the package arrives</h2>
+  <p>Please check the packaging when it arrives and photograph any visible damage before opening it. Keep the piece rolled, dry and away from direct sunlight until it is installed. If anything has been damaged in transit, tell us within 7 days of delivery and we will put it right, as set out in our <a href="/english-refund-policy">Cancellation &amp; Refund Policy</a>.</p>
+
+  <h2>Installation</h2>
+  <ul>
+    <li>We coordinate installation with experienced installers, or support your own installer with instructions and guidance, as agreed in your quote.</li>
+    <li>The wall needs to be clean, smooth, dry and free of damp before installation day.</li>
+    <li>Please make sure the space is clear and accessible, and that power and lighting are available on the day.</li>
+    <li>If installation has to be rescheduled because the site is not ready, extra visits may be charged.</li>
+  </ul>
+
+  <h2>Contact us</h2>
+  <div class="contact-box">
+    <p>Questions about delivery or installation? Write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
   </div>
-</BaseLayout>
+</PolicyPage>
