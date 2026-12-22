@@ -3,20 +3,25 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { contact, whatsappHref } from '../data/nav';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import defaultShareImage from '../assets/images/home/hero-dining.jpg';
 
 interface Props {
   title: string;
   description?: string;
-  image?: string; // social share picture, path under public/
+  image?: ImageMetadata; // social share picture, imported from src/assets/images/
 }
 const {
   title,
   description = "Story-led murals and wallcoverings by All that's painted, hand-illustrated from scratch in India.",
-  image = '/images/home/hero-dining.jpg',
+  image = defaultShareImage,
 } = Astro.props;
 const fullTitle = title === 'Home' ? "Home | All Thats Painted" : `${title} | All Thats Painted`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
-const ogImage = new URL(image, Astro.site);
+// Social sites want a plain JPEG about 1200 pixels wide.
+const share = await getImage({ src: image, width: Math.min(1200, image.width), format: 'jpg' });
+const ogImage = new URL(share.src, Astro.site);
 ---
 <!doctype html>
 <html lang="en">

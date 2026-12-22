@@ -1,15 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import heroDining from '../assets/images/home/hero-dining.jpg';
+import krishnaHero from '../assets/images/projects/krishna-mural/hero.jpg';
+import damaskSilk from '../assets/images/home/damask-silk.jpg';
+import kidsMural from '../assets/images/home/kids-mural.jpg';
+import handIllustrated from '../assets/images/home/hand-illustrated.jpg';
+import handEmbroidered from '../assets/images/home/hand-embroidered.jpg';
+import templeMural from '../assets/images/home/temple-mural.jpg';
+import craft from '../assets/images/home/craft.jpg';
+import birdsBand from '../assets/images/site/birds-band.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import Testimonials from '../components/Testimonials.astro';
 
 const slides = [
-  { src: '/images/home/hero-dining.jpg', alt: 'Hand-illustrated lake and palace mural above a dining table', kind: 'Hand-illustrated wallpaper', title: 'Explore our wallpapers', href: '/services-new' },
-  { src: '/images/projects/krishna-mural/hero.jpg', alt: 'Krishna playing the flute beside a cow', kind: 'Temple mural', title: 'Krishna Leela', href: '/projects/krishna-mural', position: 'center 36%' },
-  { src: '/images/home/damask-silk.jpg', alt: 'Blue hand-woven silk damask', kind: 'ATP Craft Edit', title: 'Hand-woven damask silk', href: '/projects/hand-woven-silk-textile-wallcovering' },
-  { src: '/images/home/kids-mural.jpg', alt: 'Two children exploring their illustrated bedroom wall', kind: "Kid's mural", title: 'Walls they grow up with', href: '/projects/animal-park', position: 'center 40%' },
+  { src: heroDining, alt: 'Hand-illustrated lake and palace mural above a dining table', kind: 'Hand-illustrated wallpaper', title: 'Explore our wallpapers', href: '/services-new' },
+  { src: krishnaHero, alt: 'Krishna playing the flute beside a cow', kind: 'Temple mural', title: 'Krishna Leela', href: '/projects/krishna-mural', position: 'center 36%' },
+  { src: damaskSilk, alt: 'Blue hand-woven silk damask', kind: 'ATP Craft Edit', title: 'Hand-woven damask silk', href: '/projects/hand-woven-silk-textile-wallcovering' },
+  { src: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', kind: "Kid's mural", title: 'Walls they grow up with', href: '/projects/animal-park', position: 'center 40%' },
 ];
 
 const steps = [
@@ -21,15 +31,15 @@ const steps = [
 ];
 
 const wallpapers = [
-  { title: 'Hand - Illustrated Wallpaper', img: '/images/home/hand-illustrated.jpg', alt: 'Illustrated wallpaper behind a table set with flowers and fruit', href: '/services-new',
+  { title: 'Hand - Illustrated Wallpaper', img: handIllustrated, alt: 'Illustrated wallpaper behind a table set with flowers and fruit', href: '/services-new',
     text: ['With our made-to-order process, we help realise your vision beginning with a conversation and ending it with something made just for you. Every wallpaper is conceived from scratch and is hand-illustrated with care and precision, guided entirely by your brief, and designed to outlast trends.'] },
-  { title: 'Hand - Embroidered Wallpaper', img: '/images/home/hand-embroidered.jpg', alt: 'Close-up of a hand-embroidered flower on wallpaper', href: '/projects/garden-of-lineage',
+  { title: 'Hand - Embroidered Wallpaper', img: handEmbroidered, alt: 'Close-up of a hand-embroidered flower on wallpaper', href: '/projects/garden-of-lineage',
     text: ['Our hand-embroidered wallpapers take each design one step further. Every stitch is applied by hand and each thread carefully chosen for each project to complement the illustration, the colour, and the feeling of the space. The result is a depth and richness that no print alone can replicate.'] },
-  { title: 'Temple Mural', img: '/images/home/temple-mural.jpg', alt: 'A fine brush painting the border of a temple mural', href: '/projects/aagamdhara',
+  { title: 'Temple Mural', img: templeMural, alt: 'A fine brush painting the border of a temple mural', href: '/projects/aagamdhara',
     text: ['A temple space is unlike any other. It carries devotion, memory, and generations of belief within a single room. Our temple murals are conceived with the same reverence — deeply researched, rooted in the iconography and visual language of the tradition, and hand-illustrated from scratch for the family and the faith they belong to.'] },
-  { title: 'Hand - Woven Damask Silk Wallcovering', img: '/images/home/damask-silk.jpg', alt: 'Blue woven silk damask with a peacock feather motif', href: '/copy-of-murals',
+  { title: 'Hand - Woven Damask Silk Wallcovering', img: damaskSilk, alt: 'Blue woven silk damask with a peacock feather motif', href: '/copy-of-murals',
     text: ['Part of our <strong><em>ATP Craft Edit</em></strong>, these wallcoverings bring one of the oldest textile traditions from Banaras into the contemporary interiors. Each piece is woven to order on the loom — silk threads shifting with the light, revealing a depth of texture that paint or print simply cannot achieve.', 'Colour, pattern, and scale guided entirely by your brief.'] },
-  { title: "Kid's Mural", img: '/images/home/kids-mural.jpg', alt: 'Two children exploring their illustrated bedroom wall', href: '/copy-of-seamless-repeat',
+  { title: "Kid's Mural", img: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', href: '/copy-of-seamless-repeat',
     text: ["A child's room deserves more than decoration. Our kids' murals are built from their world, their obsessions, their favourite stories, and their sense of wonder. All hand-illustrated into a space that invites them in, sparks curiosity, and makes the room entirely theirs. Every detail is placed with intention, turning a wall into something they'll explore, return to, and grow with."] },
 ];
 
@@ -41,8 +51,8 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
   <HeroSlider slides={slides} />
 
   <section class="statement band">
-    <img class="birds left" src="/images/site/birds-band.png" alt="" width="360" height="254" />
-    <img class="birds right" src="/images/site/birds-band.png" alt="" width="360" height="254" />
+    <Image class="birds left" src={birdsBand} alt="" width={680} loading="eager" />
+    <Image class="birds right" src={birdsBand} alt="" width={680} loading="eager" />
     <div class="statement-inner">
       <div class="lead">
         <h1>We don't sell wallpaper.</h1>
@@ -74,7 +84,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
 
   <section class="craft cream">
     <div class="craft-pic">
-      <img src="/images/home/craft.jpg" alt="An artist's hand painting a figure in fine detail" width="1600" height="900" loading="lazy" />
+      <Image src={craft} alt="An artist's hand painting a figure in fine detail" widths={[640, 1024, 1440, 2000]} sizes="100vw" />
       <p class="craft-tag">Made by Hand. Built from Scratch</p>
     </div>
     <p class="craft-line italic">From the first sketch to the final stroke — every step is done by hand, with care and intention.</p>
@@ -85,7 +95,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
     <div class="rows">
       {wallpapers.map((w, i) => (
         <article class:list={['row', { flip: i % 2 === 1 }]}>
-          <img src={w.img} alt={w.alt} width="460" height="575" loading="lazy" />
+          <Image src={w.img} alt={w.alt} widths={[400, 600, 920]} sizes="(max-width: 800px) 100vw, 460px" />
           <div class="copy">
             <h3>{w.title}</h3>
             {w.text.map((t) => <p set:html={t} />)}

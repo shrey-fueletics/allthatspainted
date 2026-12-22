@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import parrot from '../assets/images/site/footer-parrot.png';
+import peacock from '../assets/images/site/footer-peacock.png';
 import { contact, galleries, legal, telHref } from '../data/nav';
 import SocialIcons from './SocialIcons.astro';
 const year = new Date().getFullYear();
@@ -19,7 +22,7 @@ const year = new Date().getFullYear();
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
       <SocialIcons />
-      <img class="art parrot" src="/images/site/footer-parrot.png" alt="" width="165" height="182" loading="lazy" />
+      <Image class="art parrot" src={parrot} alt="" width={330} />
     </div>
 
     <div class="cta">
@@ -34,7 +37,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="art-col" aria-hidden="true">
-      <img class="art peacock" src="/images/site/footer-peacock.png" alt="" width="248" height="290" loading="lazy" />
+      <Image class="art peacock" src={peacock} alt="" width={500} />
     </div>
   </div>
 

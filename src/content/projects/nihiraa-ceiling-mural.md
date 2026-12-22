@@ -3,7 +3,7 @@ title: "Nihiraa Ceiling Mural"
 subtitle: "Custom Mural"
 category: ["bespoke-murals"]
 order: 6
-image: "/images/projects/nihiraa-ceiling-mural/hero.jpg"
+image: "../../assets/images/projects/nihiraa-ceiling-mural/hero.jpg"
 imageAlt: "Nihiraa Ceiling Mural mural"
 surface: "Digitally printed on Texture paper"
 technique: "Hand-illustrated"
@@ -12,15 +12,15 @@ installation: "Paste-the-wall method on site"
 location: "Home Studio, Jaipur"
 duration: "1 Month"
 gallery:
-  - src: "/images/projects/nihiraa-ceiling-mural/1.jpg"
+  - src: "../../assets/images/projects/nihiraa-ceiling-mural/1.jpg"
     alt: "Nihiraa Ceiling Mural, view 1"
-  - src: "/images/projects/nihiraa-ceiling-mural/2.jpg"
+  - src: "../../assets/images/projects/nihiraa-ceiling-mural/2.jpg"
     alt: "Nihiraa Ceiling Mural, view 2"
     caption: "The composition was developed from the client’s own process sketches, translating the brand’s values, visual language and sensibility into the mural."
-  - src: "/images/projects/nihiraa-ceiling-mural/3.jpg"
+  - src: "../../assets/images/projects/nihiraa-ceiling-mural/3.jpg"
     alt: "Nihiraa Ceiling Mural, view 3"
     caption: "The installation was done with paste to wall method"
-  - src: "/images/projects/nihiraa-ceiling-mural/4.jpg"
+  - src: "../../assets/images/projects/nihiraa-ceiling-mural/4.jpg"
     alt: "Nihiraa Ceiling Mural, view 4"
 ---
 

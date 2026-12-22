@@ -2,7 +2,7 @@
 title: "Floral Routine"
 category: ["patterns"]
 order: 2
-image: "/images/projects/floral-routine/hero.jpg"
+image: "../../assets/images/projects/floral-routine/hero.jpg"
 imageAlt: "Floral Routine"
 ---
 

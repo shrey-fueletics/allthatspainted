@@ -16,7 +16,8 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 - `src/content.config.ts`: the project fields, mirroring the Wix CMS "Projects" collection.
 - `src/data/nav.ts`: main menu, footer links, contact email and phone.
 - `src/layouts/BaseLayout.astro`: page shell (head tags, header, footer).
-- `public/`: files served as-is (images go in `public/images/`).
+- `src/assets/images/`: all photos and artwork. Astro turns them into WebP in several sizes at build time, so each screen downloads only the size it needs. Use `<Image>` from `astro:assets` (or `image()` paths in project Markdown files), not plain `<img>`.
+- `public/`: files served as-is, such as the logos and favicon in `public/images/site/`.
 
 ## Hosting
 - Planned host: Cloudflare Pages, deploying from the `main` branch (build command `npm run build`, output `dist`).

@@ -1,5 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Step photos are src/assets/images/process/1.jpg to 7.jpg, in step order.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/process/*.jpg', { eager: true });
+const photo = (n: number) => photos[`../assets/images/process/${n}.jpg`].default;
 import EnquireBand from '../components/EnquireBand.astro';
 const steps = [
   ['Brief', 'Understanding the space, the story, and the people who live in it.'],
@@ -24,7 +29,7 @@ const steps = [
     <ol class="steps">
       {steps.map(([t, d], i) => (
         <li>
-          <img src={`/images/process/${i + 1}.jpg`} alt="" width="400" height="480" loading={i < 4 ? 'eager' : 'lazy'} />
+          <Image src={photo(i + 1)} alt="" widths={[360, 560, 800]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 300px" loading={i < 4 ? 'eager' : 'lazy'} />
           <p class="n">{String(i + 1).padStart(2, '0')}.</p>
           <h2>{t}</h2>
           <p>{d}</p>

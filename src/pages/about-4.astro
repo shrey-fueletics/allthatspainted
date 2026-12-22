@@ -1,11 +1,19 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import hero from '../assets/images/about/hero.jpg';
+import priyanka from '../assets/images/about/priyanka.jpg';
+import paintingBlossoms from '../assets/images/about/painting-blossoms.jpg';
+import goldLeaf from '../assets/images/about/gold-leaf.jpg';
+import cyanotype from '../assets/images/about/cyanotype.jpg';
+const half = [480, 720, 1100, 1440];
+const halfSizes = '(max-width: 900px) 100vw, 50vw';
 const process = ['Brief', 'Research', 'Concept & Narrative', 'Hand Illustration', 'Sampling', 'Production', 'Installation Coordination'];
 const crafts = ['Hand illustration', 'Embroidery', 'Hand-printing', 'Gold leafing', 'Textile techniques'];
 ---
-<BaseLayout title="ABOUT" description="All that's painted is a studio led by Priyanka, creating bespoke murals, wallpapers and crafted surfaces from your stories. No catalogues, no repeated designs." image="/images/about/priyanka.jpg">
+<BaseLayout title="ABOUT" description="All that's painted is a studio led by Priyanka, creating bespoke murals, wallpapers and crafted surfaces from your stories. No catalogues, no repeated designs." image={priyanka}>
   <section class="hero">
-    <img src="/images/about/hero.jpg" alt="Rolls of hand-illustrated wallpaper with birds and lotus flowers" width="1600" height="420" fetchpriority="high" />
+    <Image src={hero} alt="Rolls of hand-illustrated wallpaper with birds and lotus flowers" widths={[640, 1024, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="hero-text">
       <p class="eyebrow">About</p>
       <h1>Who we are</h1>
@@ -13,7 +21,7 @@ const crafts = ['Hand illustration', 'Embroidery', 'Hand-printing', 'Gold leafin
   </section>
 
   <section class="split">
-    <img src="/images/about/priyanka.jpg" alt="Priyanka, founder of All that's painted, in front of a Jain heritage mural" width="720" height="900" loading="lazy" />
+    <Image src={priyanka} alt="Priyanka, founder of All that's painted, in front of a Jain heritage mural" widths={half} sizes={halfSizes} />
     <div class="text">
       <h2>Hi, I'm Priyanka.</h2>
       <p>For over 12 years, I worked as an interior designer across retail, hospitality and residential projects. Through those years, I noticed something about the spaces that stayed with people long after they left them.</p>
@@ -32,7 +40,7 @@ const crafts = ['Hand illustration', 'Embroidery', 'Hand-printing', 'Gold leafin
   </section>
 
   <section class="split flip">
-    <img src="/images/about/painting-blossoms.jpg" alt="Hands painting pink blossoms on a wall" width="720" height="900" loading="lazy" />
+    <Image src={paintingBlossoms} alt="Hands painting pink blossoms on a wall" widths={half} sizes={halfSizes} />
     <div class="text">
       <h2>What We Believe!</h2>
       <p>We believe walls can do more than decorate a room.</p>
@@ -44,7 +52,7 @@ const crafts = ['Hand illustration', 'Embroidery', 'Hand-printing', 'Gold leafin
   </section>
 
   <section class="split">
-    <img src="/images/about/gold-leaf.jpg" alt="Gold leaf being applied to a painted lotus" width="720" height="900" loading="lazy" />
+    <Image src={goldLeaf} alt="Gold leaf being applied to a painted lotus" widths={half} sizes={halfSizes} />
     <div class="text">
       <h2>A Studio Built Around Story and Craft</h2>
       <p>At All That's Painted, illustration is only one part of the process.</p>
@@ -56,7 +64,7 @@ const crafts = ['Hand illustration', 'Embroidery', 'Hand-printing', 'Gold leafin
   </section>
 
   <section class="split flip">
-    <img src="/images/about/cyanotype.jpg" alt="A cyanotype print of leaves on deep blue paper" width="720" height="900" loading="lazy" />
+    <Image src={cyanotype} alt="A cyanotype print of leaves on deep blue paper" widths={half} sizes={halfSizes} />
     <div class="text">
       <h2>Collaboration Matters</h2>
       <p>The most meaningful projects are rarely created in isolation.</p>

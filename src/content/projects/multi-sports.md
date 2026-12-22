@@ -2,7 +2,7 @@
 title: "Multi Sports"
 category: ["patterns"]
 order: 1
-image: "/images/projects/multi-sports/hero.jpg"
+image: "../../assets/images/projects/multi-sports/hero.jpg"
 imageAlt: "Multi Sports"
 ---
 
