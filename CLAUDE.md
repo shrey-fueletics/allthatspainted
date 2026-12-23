@@ -4,6 +4,7 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 
 ## Standing rules from the owner
 - Never create a file, edit code or config, push, open a PR, or deploy without asking first and getting a yes.
+- Push only to a side branch (such as `claude/...`), never to `main`. The owner pulls the branch into their local folder with GitHub Desktop, tests it, then merges to `main` and pushes it themselves. Only `main` goes live.
 
 ## Commands
 - `npm install`: install dependencies (needs Node 22.23.4 or newer, see `.nvmrc`)
@@ -16,14 +17,15 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 - `src/content.config.ts`: the project fields, mirroring the Wix CMS "Projects" collection.
 - `src/data/nav.ts`: main menu, footer links, contact email and phone.
 - `src/layouts/BaseLayout.astro`: page shell (head tags, header, footer).
-- `public/`: files served as-is (images go in `public/images/`).
+- `src/assets/images/`: all photos and artwork. Astro turns them into WebP in several sizes at build time, so each screen downloads only the size it needs. Use `<Image>` from `astro:assets` (or `image()` paths in project Markdown files), not plain `<img>`.
+- `public/`: files served as-is, such as the logos and favicon in `public/images/site/`.
 
 ## Hosting
 - Planned host: Cloudflare Pages, deploying from the `main` branch (build command `npm run build`, output `dist`).
 - The domain is registered at GoDaddy, which also runs its DNS. Email uses Google Workspace (MX record), so leave MX records untouched when switching DNS.
-- The contact form must send to info@allthatspainted.com (not connected yet).
+- The contact form posts to `/api/enquiry`, a Cloudflare Pages Function (`functions/api/enquiry.ts`) that emails info@allthatspainted.com through Resend. It only runs on Cloudflare, not in `npm run dev`. Settings in Cloudflare Pages: `RESEND_API_KEY` (secret, required); `TURNSTILE_SECRET_KEY` plus the build variable `PUBLIC_TURNSTILE_SITE_KEY` turn on the spam check; `ENQUIRY_TO` and `ENQUIRY_FROM` are optional.
 
 ## Migration status
 - Done: skeleton with every kept page and all 11 project pages as placeholders.
-- Next: copy text and images from Wix, match the design, connect the contact form, deploy a preview, then switch the domain.
+- Next: copy text and images from Wix, match the design, set up Resend and the contact form settings, deploy a preview, then switch the domain.
 - Dropped from Wix: the store, /copy-of-projects, /services-4 and /inquiry-services-page.

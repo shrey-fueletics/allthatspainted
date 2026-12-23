@@ -1,12 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-
-const projects = (await getCollection('projects', (p) => p.data.category.includes('patterns')))
-  .sort((a, b) => a.data.order - b.data.order);
+import GalleryPage from '../components/GalleryPage.astro';
 ---
-<BaseLayout title="Patterns">
-  <h1>Patterns</h1>
-  <ProjectGrid projects={projects} />
-</BaseLayout>
+<GalleryPage category="patterns" intro="Hand-drawn patterns that can be scaled, recoloured and composed to suit your space." />

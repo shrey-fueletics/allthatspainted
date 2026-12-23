@@ -1,7 +1,39 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// DRAFT for the owner's review. Have a lawyer check it before the site goes live.
+// The URL stays /english-refund-policy so links to the old Wix page keep working.
+import PolicyPage from '../components/PolicyPage.astro';
+import { contact } from '../data/nav';
 ---
-<BaseLayout title="Refund Policy">
-  <h1>Refund Policy</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
-</BaseLayout>
+<PolicyPage title="Cancellation & Refund Policy" updated="22 December 2026" description="What happens if you cancel a commission with All that's painted, and how we put right any fault in our work.">
+  <p class="lead">Every piece we make is designed and produced from scratch for one client and one space, so it cannot be resold. This policy explains what happens if you cancel, and how we handle any fault in our work. It forms part of our <a href="/english-terms-conditions">Terms &amp; Conditions</a>.</p>
+
+  <h2>If you cancel</h2>
+  <ul>
+    <li>You can cancel a project at any time by telling us in writing, by email or WhatsApp.</li>
+    <li>The advance is non-refundable once work has started, because it covers the research, concept and design work that begins straight away.</li>
+    <li>Payments already made for stages that have been completed are not refunded.</li>
+    <li>If you cancel after production has started, materials and production already paid for by us are charged at cost, as set out in your quote.</li>
+    <li>Once the project is cancelled, the designs remain the property of All that's painted and may not be produced elsewhere.</li>
+  </ul>
+
+  <h2>If we have to cancel</h2>
+  <p>If we are unable to complete your project for reasons on our side, we will refund the payments you have made for work not yet delivered.</p>
+
+  <h2>If something is wrong with the finished piece</h2>
+  <p>We check every piece carefully before it leaves the studio. If you find a fault in printing or production, or damage that happened in transit, please tell us within 7 days of delivery and send photos. We will repair, reprint or replace the affected panels at no cost to you.</p>
+  <p>This does not cover:</p>
+  <ul>
+    <li>the small variations in colour and texture that come with handmade work, or differences between screen colours and the finished piece,</li>
+    <li>designs that match what you approved at the final design and sample stage,</li>
+    <li>damage caused by the condition of the wall, such as damp or cracks,</li>
+    <li>installation carried out by someone not arranged by us, or damage after installation.</li>
+  </ul>
+
+  <h2>How refunds are paid</h2>
+  <p>Where a refund is due, we pay it to the account the payment came from, within 14 days of agreeing it with you.</p>
+
+  <h2>Contact us</h2>
+  <div class="contact-box">
+    <p>To cancel a project or report a problem, write to <a href={`mailto:${contact.email}`}>{contact.email}</a> with your name and a short description, and photos if something is damaged.</p>
+  </div>
+</PolicyPage>

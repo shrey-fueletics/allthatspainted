@@ -1,22 +1,46 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { projects: CollectionEntry<'projects'>[] }
-const { projects } = Astro.props;
+import { Image } from 'astro:assets';
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  columns?: number;
+}
+const { projects, columns = 4 } = Astro.props;
 ---
-<ul class="grid">
+<ul class="grid" style={`--cols: ${columns}`}>
   {projects.map((p) => (
     <li>
-      <a href={`/projects/${p.id}`}>
-        {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} loading="lazy" />}
-        <strong>{p.data.title}</strong>
-        {p.data.subtitle && <span>{p.data.subtitle}</span>}
+      <a class="card" href={`/projects/${p.id}`}>
+        <span class="ph">
+          {p.data.image
+            ? <Image src={p.data.image} alt="" widths={[360, 560, 800]} sizes="(max-width: 600px) 50vw, (max-width: 960px) 33vw, 300px" />
+            : <span class="empty" aria-hidden="true"></span>}
+          <span class="ov" aria-hidden="true">View project →</span>
+        </span>
+        <span class="title">{p.data.title}</span>
+        {p.data.subtitle && <span class="sub">{p.data.subtitle}</span>}
       </a>
     </li>
   ))}
 </ul>
 
 <style>
-  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
-  a { text-decoration: none; display: grid; gap: 0.4rem; }
-  span { color: var(--muted); font-size: 0.9rem; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3rem 1.75rem; }
+  .card { display: block; text-decoration: none; }
+  .ph { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--cream); }
+  .ph img, .empty { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .ov {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(40, 30, 25, 0.45); color: #fff; font: 600 0.75rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .card:hover img, .card:focus-visible img { transform: scale(1.06); }
+  .card:hover .ov, .card:focus-visible .ov { opacity: 1; }
+  .title { display: block; margin-top: 0.75rem; font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.2; transition: color 0.2s; }
+  .card:hover .title { color: var(--rust); }
+  .sub { display: block; font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .title { font-size: 1.15rem; } }
+  @media (hover: none) { .ov { display: none; } }
 </style>

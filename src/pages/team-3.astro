@@ -1,7 +1,68 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Step photos are src/assets/images/process/1.jpg to 7.jpg, in step order.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/process/*.jpg', { eager: true });
+const photo = (n: number) => photos[`../assets/images/process/${n}.jpg`].default;
+import EnquireBand from '../components/EnquireBand.astro';
+const steps = [
+  ['Brief', 'Understanding the space, the story, and the people who live in it.'],
+  ['Research', 'Grounding the design in context, references, and craft traditions.'],
+  ['Concept & Narrative', 'The story begins to take shape as a visual idea.'],
+  ['Detail Designing', 'The design is hand-drawn, detail by detail.'],
+  ['Sampling', 'A part sample print to review and approve before production.'],
+  ['Production', 'The final piece is produced, hand - embelished, true to the approved sample.'],
+  ['Installation coordination', 'We support the final step, on site, so the work is placed exactly as intended.'],
+];
 ---
-<BaseLayout title="OUR PROCESS">
-  <h1>OUR PROCESS</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
+<BaseLayout title="OUR PROCESS" description="How All that's painted works: from the first conversation through research, hand drawing, sampling and production to installation. Most projects take 10 to 12 weeks.">
+  <section class="head cream">
+    <div class="narrow">
+      <p class="eyebrow">How we work</p>
+      <h1>Our Process</h1>
+      <p>Every wall starts the same way: with a conversation. Here's what happens after that.</p>
+    </div>
+  </section>
+
+  <section class="container section">
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li>
+          <Image src={photo(i + 1)} alt="" widths={[360, 560, 800]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 300px" loading={i < 4 ? 'eager' : 'lazy'} />
+          <p class="n">{String(i + 1).padStart(2, '0')}.</p>
+          <h2>{t}</h2>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band timeline">
+    <div class="narrow">
+      <h2>Timeline &amp; Philosophy</h2>
+      <p class="italic">"Because every design is developed from scratch, our projects typically take 10 to 12 weeks from concept to completion. We believe in taking the time necessary to create something meaningful, personal, and enduring."</p>
+    </div>
+  </section>
+
+  <EnquireBand secondary={{ label: 'Want to know more about us?', href: '/about-4' }} />
 </BaseLayout>
+
+<style>
+  .head { text-align: center; padding-block: clamp(2.5rem, 6vw, 3.5rem); }
+  .head h1 { font-size: clamp(2.8rem, 6vw, 3.8rem); text-transform: uppercase; margin: 0.2rem 0 0.6rem; }
+  .head p:last-child { max-width: 440px; margin: 0 auto; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 1.75rem; }
+  .steps img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; margin-bottom: 1rem; }
+  .n { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--rust); line-height: 1; }
+  .steps h2 { font-size: 1.5rem; margin: 0.2rem 0 0.4rem; }
+  .steps li > p:last-child { font-size: 0.88rem; margin: 0; }
+
+  .timeline { text-align: center; padding-block: clamp(3rem, 6vw, 4rem); }
+  .timeline h2 { font-size: clamp(1.8rem, 3vw, 2.1rem); margin-bottom: 1rem; }
+  .timeline .italic { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.6; margin: 0; }
+
+  @media (max-width: 1024px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .steps h2 { font-size: 1.25rem; } }
+</style>

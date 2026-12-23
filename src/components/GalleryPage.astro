@@ -1,0 +1,51 @@
+---
+// Shared layout for the four gallery pages (Bespoke Murals, Patterns, Kids Mural, Explorations and Crafts).
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectGrid from './ProjectGrid.astro';
+import EnquireBand from './EnquireBand.astro';
+import { galleries, type GalleryCategory } from '../data/nav';
+
+interface Props { category: GalleryCategory; intro: string }
+const { category, intro } = Astro.props;
+const gallery = galleries.find((g) => g.category === category)!;
+const projects = (await getCollection('projects', (p) => p.data.category.includes(category)))
+  .sort((a, b) => a.data.order - b.data.order);
+const description = `${gallery.label} by All that's painted. ${intro}`;
+---
+<BaseLayout title={gallery.label} description={description} image={projects[0]?.data.image}>
+  <section class="head cream">
+    <div class="narrow">
+      <p class="eyebrow">Projects</p>
+      <h1>{gallery.label}</h1>
+      <p class="intro">{intro}</p>
+      <nav class="tabs" aria-label="Project categories">
+        {galleries.map((g) => (
+          <a href={g.href} aria-current={g.category === category ? 'page' : undefined}>{g.label}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="container section">
+    {projects.length > 0
+      ? <ProjectGrid projects={projects} />
+      : <p class="placeholder">New projects are on their way.</p>}
+  </section>
+
+  <EnquireBand />
+</BaseLayout>
+
+<style>
+  .head { padding: clamp(2.5rem, 6vw, 3.5rem) 0 2.5rem; text-align: center; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.3rem); margin: 0.3rem 0 0.6rem; }
+  .intro { max-width: 620px; margin: 0 auto; }
+  .tabs { margin-top: 1.75rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+  .tabs a { border: 1px solid var(--ink); padding: 0.55rem 1.2rem; font-size: 0.8rem; letter-spacing: 0.06em; text-decoration: none; }
+  .tabs a:hover { background: #fff; color: var(--ink); }
+  .tabs a[aria-current='page'] { background: var(--ink); color: #fff; }
+  @media (max-width: 600px) {
+    .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+    .tabs a { white-space: nowrap; flex: none; }
+  }
+</style>

@@ -1,7 +1,179 @@
 ---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import damaskSilk from '../assets/images/home/damask-silk.jpg';
+import kidsMural from '../assets/images/home/kids-mural.jpg';
+import handIllustrated from '../assets/images/home/hand-illustrated.jpg';
+import handEmbroidered from '../assets/images/home/hand-embroidered.jpg';
+import templeMural from '../assets/images/home/temple-mural.jpg';
+import craft from '../assets/images/home/craft.jpg';
+import birdsBand from '../assets/images/site/birds-band.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import Testimonials from '../components/Testimonials.astro';
+
+// Banner slides use each project's own header picture (all 2200 pixels wide, so they stay sharp full-width).
+const slideIds = ['whispers-of-home', 'garden-of-lineage', 'secret-garden', 'animal-park'];
+const all = await getCollection('projects');
+const slides = slideIds
+  .map((id) => all.find((p) => p.id === id))
+  .filter((p) => p?.data.image)
+  .map((p) => ({
+    src: p!.data.image!,
+    alt: p!.data.imageAlt ?? p!.data.title,
+    kind: p!.data.subtitle ?? '',
+    title: p!.data.title,
+    href: `/projects/${p!.id}`,
+    position: p!.data.imagePosition,
+  }));
+
+const steps = [
+  ['Story', 'We begin with you. Your space, your story, your inspirations.'],
+  ['Research', 'We go looking — into art, architecture, nature, textiles, history and memory.'],
+  ['Drawing', 'Ideas take shape through hand drawings — composed, refined and imagined for your space.'],
+  ['Craft', 'The story is brought to life using paint, stitch, weave and time-honoured technique.'],
+  ['Site', 'Finally, the wall finds its place in the room — installed with care, so it feels like it has always belonged there.'],
+];
+
+const wallpapers = [
+  { title: 'Hand - Illustrated Wallpaper', img: handIllustrated, alt: 'Illustrated wallpaper behind a table set with flowers and fruit', href: '/services-new',
+    text: ['With our made-to-order process, we help realise your vision beginning with a conversation and ending it with something made just for you. Every wallpaper is conceived from scratch and is hand-illustrated with care and precision, guided entirely by your brief, and designed to outlast trends.'] },
+  { title: 'Hand - Embroidered Wallpaper', img: handEmbroidered, alt: 'Close-up of a hand-embroidered flower on wallpaper', href: '/projects/garden-of-lineage',
+    text: ['Our hand-embroidered wallpapers take each design one step further. Every stitch is applied by hand and each thread carefully chosen for each project to complement the illustration, the colour, and the feeling of the space. The result is a depth and richness that no print alone can replicate.'] },
+  { title: 'Temple Mural', img: templeMural, alt: 'A fine brush painting the border of a temple mural', href: '/projects/aagamdhara',
+    text: ['A temple space is unlike any other. It carries devotion, memory, and generations of belief within a single room. Our temple murals are conceived with the same reverence — deeply researched, rooted in the iconography and visual language of the tradition, and hand-illustrated from scratch for the family and the faith they belong to.'] },
+  { title: 'Hand - Woven Damask Silk Wallcovering', img: damaskSilk, alt: 'Blue woven silk damask with a peacock feather motif', href: '/copy-of-murals',
+    text: ['Part of our <strong><em>ATP Craft Edit</em></strong>, these wallcoverings bring one of the oldest textile traditions from Banaras into the contemporary interiors. Each piece is woven to order on the loom — silk threads shifting with the light, revealing a depth of texture that paint or print simply cannot achieve.', 'Colour, pattern, and scale guided entirely by your brief.'] },
+  { title: "Kid's Mural", img: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', href: '/copy-of-seamless-repeat',
+    text: ["A child's room deserves more than decoration. Our kids' murals are built from their world, their obsessions, their favourite stories, and their sense of wonder. All hand-illustrated into a space that invites them in, sparks curiosity, and makes the room entirely theirs. Every detail is placed with intention, turning a wall into something they'll explore, return to, and grow with."] },
+];
+
+const featuredIds = ['aagamdhara', 'krishna-mural', 'garden-of-lineage', 'secret-garden'];
+const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
 ---
 <BaseLayout title="Home">
-  <h1>Home</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
+  <HeroSlider slides={slides} />
+
+  <section class="statement band">
+    <Image class="birds left" src={birdsBand} alt="" width={680} loading="eager" />
+    <Image class="birds right" src={birdsBand} alt="" width={680} loading="eager" />
+    <div class="statement-inner">
+      <div class="lead">
+        <h1>We don't sell wallpaper.</h1>
+        <p class="italic">We create the artwork that happens to live on a wall.</p>
+      </div>
+      <div class="pitch">
+        <p>Every project begins with a blank surface and an idea. We research, draw, compose, craft and refine until the story feels right for the space.</p>
+        <p>No catalogue.<br />No two walls alike.</p>
+        <a class="btn" href="/contact-8">Enquire now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process cream">
+    <h2 class="section-title"><span>Our Process</span></h2>
+    <ol class="steps container">
+      {steps.map(([t, d], i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3>{t}{i < steps.length - 1 && <span class="arrow" aria-hidden="true">⟶</span>}</h3>
+            <p>{d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="process-link"><a href="/team-3">See how a project runs, step by step</a></p>
+  </section>
+
+  <section class="craft cream">
+    <div class="craft-pic">
+      <Image src={craft} alt="An artist's hand painting a figure in fine detail" widths={[640, 1024, 1440, 2000]} sizes="100vw" />
+      <p class="craft-tag">Made by Hand. Built from Scratch</p>
+    </div>
+    <p class="craft-line italic">From the first sketch to the final stroke — every step is done by hand, with care and intention.</p>
+  </section>
+
+  <section class="wallpapers section">
+    <h2 class="section-title">Our Wallpapers</h2>
+    <div class="rows">
+      {wallpapers.map((w, i) => (
+        <article class:list={['row', { flip: i % 2 === 1 }]}>
+          <Image src={w.img} alt={w.alt} widths={[400, 600, 920]} sizes="(max-width: 800px) 100vw, 460px" />
+          <div class="copy">
+            <h3>{w.title}</h3>
+            {w.text.map((t) => <p set:html={t} />)}
+            <a class="btn-explore" href={w.href}>Explore <span aria-hidden="true">→</span><span class="visually-hidden"> {w.title}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="featured container">
+    <div class="featured-head">
+      <h2 class="section-title">Selected Projects</h2>
+      <a href="/services-new">View all projects →</a>
+    </div>
+    <ProjectGrid projects={featured} />
+  </section>
+
+  <Testimonials />
 </BaseLayout>
+
+<style>
+  .statement { position: relative; overflow: hidden; }
+  .birds { position: absolute; bottom: -30px; width: 340px; opacity: 0.5; pointer-events: none; filter: invert(1); } /* white line art shown dark on the light band */
+  .birds.left { left: -40px; }
+  .birds.right { right: -40px; transform: scaleX(-1); }
+  .statement-inner { position: relative; max-width: 980px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: center; text-align: center; }
+  .lead { border-right: 1px solid var(--band-line); padding-right: clamp(1.5rem, 4vw, 3rem); }
+  .lead h1 { font-size: clamp(2.2rem, 4vw, 2.9rem); }
+  .lead .italic { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.3; margin: 1rem 0 0; }
+  .pitch .btn { margin-top: 0.5rem; }
+
+  .process { padding: clamp(3rem, 6vw, 4.5rem) 0; }
+  .process .section-title span { border-bottom: 1px solid var(--ink); padding-bottom: 0.2rem; }
+  .steps { list-style: none; margin: 0 auto; padding-block: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; text-align: center; max-width: 1180px; }
+  .steps h3 { font-size: 1.5rem; letter-spacing: 0.06em; text-transform: uppercase; position: relative; }
+  .arrow { position: absolute; right: -1.2rem; top: 0; font-family: var(--sans); font-weight: 400; }
+  .steps p { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--muted); }
+  .num { display: none; }
+  .process-link { text-align: center; margin: 2.5rem 0 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .craft-pic { position: relative; }
+  .craft-pic img { width: 100%; height: clamp(320px, 42vw, 600px); object-fit: cover; }
+  .craft-tag { position: absolute; left: 50%; top: 1.75rem; transform: translateX(-50%); margin: 0; background: var(--band); color: var(--ink); padding: 0.2rem 1.1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.9rem); white-space: nowrap; }
+  .craft-line { margin: 0; padding: 0.9rem var(--gutter); text-align: center; font-size: 1.15rem; }
+
+  .rows { max-width: 1040px; margin: 0 auto; padding-inline: var(--gutter); display: grid; gap: clamp(3rem, 7vw, 5rem); }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 5vw, 3.5rem); align-items: center; }
+  .row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .row.flip img { order: 2; }
+  .copy h3 { font-size: clamp(1.7rem, 3vw, 2rem); margin-bottom: 0.9rem; }
+  .copy .btn-explore { margin-top: 0.5rem; }
+
+  .featured { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .featured-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  .featured-head .section-title { margin: 0; text-align: left; }
+  .featured-head a { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr; max-width: 520px; gap: 1.4rem; text-align: left; }
+    .steps li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+    .steps li:not(:last-child)::after { content: ''; position: absolute; left: 17.5px; top: 40px; bottom: -1.3rem; width: 1px; background: #b9b1a4; }
+    .num { display: flex; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ink); align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; font-size: 1.1rem; background: var(--cream); }
+    .steps h3 { font-size: 1.3rem; line-height: 36px; }
+    .steps p { margin: 0; }
+    .arrow { display: none; }
+  }
+  @media (max-width: 720px) {
+    .statement-inner { grid-template-columns: 1fr; }
+    .lead { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--band-line); padding-bottom: 1.75rem; }
+    .birds { width: 200px; opacity: 0.35; }
+    .row, .row.flip { grid-template-columns: 1fr; }
+    .row img, .row.flip img { order: 0; aspect-ratio: 4 / 3; }
+    .craft-tag { white-space: normal; text-align: center; width: max-content; max-width: 85%; }
+  }
+</style>

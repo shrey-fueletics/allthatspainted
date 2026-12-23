@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { testimonials } from '../data/testimonials';
+---
+<section class="testimonials cream" aria-labelledby="t-title" data-tslider>
+  <h2 id="t-title" class="section-title">Why people chose to create custom walls with us</h2>
+  <div class="frame container">
+    {testimonials.map((t, i) => (
+      <figure class="t" data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+        <Image src={t.image} alt={t.imageAlt} widths={[640, 1024, 1400]} sizes="(max-width: 1240px) 100vw, 1200px" />
+        <div class="quote">
+          {t.rating && <p class="stars" role="img" aria-label={`${t.rating} out of 5`}>{'★'.repeat(t.rating)}</p>}
+          <blockquote><p>"{t.quote}"</p></blockquote>
+          <figcaption><strong>{t.name}</strong><br />{t.project}</figcaption>
+        </div>
+      </figure>
+    ))}
+  </div>
+  {testimonials.length > 1 && (
+    <div class="dots">
+      <button class="prev" type="button" aria-label="Previous quote">←</button>
+      {testimonials.map((_, i) => (
+        <button type="button" class="dot" aria-label={`Show quote ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-go={i}><span></span></button>
+      ))}
+      <button class="next" type="button" aria-label="Next quote">→</button>
+    </div>
+  )}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tslider]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.t')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    if (items.length < 2) return;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + items.length) % items.length;
+      items.forEach((el, k) => {
+        el.toggleAttribute('data-active', k === i);
+        if (k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    root.querySelector('.prev')?.addEventListener('click', () => show(i - 1));
+    root.querySelector('.next')?.addEventListener('click', () => show(i + 1));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.go))));
+  });
+</script>
+
+<style>
+  .testimonials { padding-block: clamp(3rem, 6vw, 4rem); }
+  .section-title { margin-bottom: 1.75rem; padding-inline: var(--gutter); }
+  .frame { display: grid; max-width: 1064px; }
+  .t { grid-area: 1 / 1; margin: 0; position: relative; display: none; }
+  .t[data-active] { display: block; }
+  .t img { width: 100%; height: clamp(320px, 40vw, 500px); object-fit: cover; }
+  .quote { position: absolute; left: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); max-width: 470px; background: rgba(61, 61, 61, 0.84); color: #fff; padding: 1.4rem 1.6rem; }
+  .stars { margin: 0; letter-spacing: 4px; }
+  blockquote { margin: 0.4rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.4; }
+  blockquote p { margin: 0; }
+  figcaption { margin-top: 0.6rem; font-size: 0.78rem; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 0.25rem; margin-top: 1rem; }
+  .dots button { width: 36px; height: 36px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink); font-size: 1.1rem; }
+  .dot span { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--ink); }
+  .dot[aria-current='true'] span { background: var(--ink); }
+  @media (max-width: 700px) {
+    .quote { position: static; max-width: none; background: var(--ink); }
+  }
+</style>

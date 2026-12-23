@@ -1,7 +1,62 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// DRAFT for the owner's review. Have a lawyer check it before the site goes live.
+import PolicyPage from '../components/PolicyPage.astro';
+import { contact, telHref } from '../data/nav';
 ---
-<BaseLayout title="Privacy Policy">
-  <h1>Privacy Policy</h1>
-  <p class="placeholder">Content from the Wix page comes in the next step.</p>
-</BaseLayout>
+<PolicyPage title="Privacy Policy" updated="22 December 2026" description="How All that's painted collects, uses and protects the personal details you share with us.">
+  <p class="lead">All that's painted is a design studio in New Delhi, India, that creates bespoke murals and wallcoverings. This policy explains what personal details we collect through this website and while working with you, why we collect them, and the choices you have. It is written to follow India's Digital Personal Data Protection Act, 2023.</p>
+
+  <h2>What we collect</h2>
+  <p>We only collect what you choose to give us:</p>
+  <ul>
+    <li><strong>When you send an enquiry:</strong> your name, email address, phone number, city, the details of your project and any photos you attach.</li>
+    <li><strong>When you call, email or message us on WhatsApp:</strong> your contact details and whatever you share in the conversation.</li>
+    <li><strong>When we work on a project together:</strong> your billing and site address, measurements and photos of your space, and the stories, references and images you share for the design.</li>
+  </ul>
+  <p>This website has no user accounts, does not sell anything online and does not use advertising or tracking cookies.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To reply to your enquiry and to prepare quotes, designs and timelines.</li>
+    <li>To carry out your project, including production, delivery and installation.</li>
+    <li>To send invoices and keep the business and tax records the law requires.</li>
+  </ul>
+  <p>We do not sell your details and we do not send you marketing messages unless you ask us to.</p>
+
+  <h2>Who else handles it</h2>
+  <p>We use a small number of trusted services to run the studio. They handle your details only to provide their service to us:</p>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts this website and checks enquiries for spam.</li>
+    <li><strong>Resend</strong> delivers the enquiry form to our inbox by email.</li>
+    <li><strong>Google Workspace</strong> provides our email.</li>
+    <li><strong>WhatsApp</strong>, if you choose to message us there.</li>
+    <li><strong>Google Fonts</strong> supplies the typefaces on this website, so your browser connects to Google when a page loads.</li>
+    <li>The printers, artisans, couriers and installers working on your project receive only the details they need, such as the design files, a delivery address and a phone number.</li>
+  </ul>
+  <p>Some of these services store data on servers outside India. We may also share details where the law requires it.</p>
+  <p>Links to Instagram and Facebook take you to those sites, which have their own privacy policies.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep enquiry details for as long as we are discussing a project with you, and for up to two years afterwards in case you come back to us. Details of completed projects, and the invoices and records that go with them, are kept for as long as Indian tax and accounting law requires. After that we delete them.</p>
+
+  <h2>Photos of your project</h2>
+  <p>We like to photograph finished work and share it on this website and on social media. We never publish your name, address or other personal details without your permission, and if you would rather we did not share photos of your home at all, just tell us.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us at any time to:</p>
+  <ul>
+    <li>tell you what personal details we hold about you and how we use them,</li>
+    <li>correct or update them,</li>
+    <li>delete them, unless we must keep them by law,</li>
+    <li>withdraw your consent to us using them.</li>
+  </ul>
+  <p>You can also name someone to act for you if you are unable to. If you are not satisfied with how we handle a request, you can complain to the Data Protection Board of India.</p>
+
+  <h2>Contact us</h2>
+  <div class="contact-box">
+    <p>For any question or request about your personal details, including complaints, write to us at <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={telHref(contact.phone)}>{contact.phone}</a>. We will reply within 30 days.</p>
+  </div>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy, we will post the new version on this page and update the date at the top.</p>
+</PolicyPage>
