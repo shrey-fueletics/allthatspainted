@@ -5,7 +5,8 @@
   --paper: #ffffff;
   --cream: #f2efe8;
   --line: #e4ded3;
-  --band: #8a3b24; /* Terracotta: dark bands and footer */
+  --band: #e6e0d5; /* Light stone: bands and footer, with dark text (was terracotta #8a3b24) */
+  --band-line: rgba(61, 61, 61, 0.22); /* dividers inside bands and the footer */
   --rust: #a3340e; /* logo rust, used for hover and active states */
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
@@ -37,8 +38,8 @@ p { margin: 0 0 1em; }
 .narrow { max-width: 860px; margin: 0 auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(3rem, 7vw, 4.5rem); }
 .cream { background: var(--cream); }
-.band { background: var(--band); color: #fff; }
-.band a { color: #fff; }
+.band { background: var(--band); color: var(--ink); }
+.band a:not(.btn) { color: var(--ink); }
 
 .eyebrow { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .section-title {

@@ -66,7 +66,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
       <div class="pitch">
         <p>Every project begins with a blank surface and an idea. We research, draw, compose, craft and refine until the story feels right for the space.</p>
         <p>No catalogue.<br />No two walls alike.</p>
-        <a class="btn btn-light" href="/contact-8">Enquire now</a>
+        <a class="btn" href="/contact-8">Enquire now</a>
       </div>
     </div>
   </section>
@@ -124,11 +124,11 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
 
 <style>
   .statement { position: relative; overflow: hidden; }
-  .birds { position: absolute; bottom: -30px; width: 340px; opacity: 0.5; pointer-events: none; }
+  .birds { position: absolute; bottom: -30px; width: 340px; opacity: 0.5; pointer-events: none; filter: invert(1); } /* white line art shown dark on the light band */
   .birds.left { left: -40px; }
   .birds.right { right: -40px; transform: scaleX(-1); }
   .statement-inner { position: relative; max-width: 980px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: center; text-align: center; }
-  .lead { border-right: 1px solid rgba(255, 255, 255, 0.5); padding-right: clamp(1.5rem, 4vw, 3rem); }
+  .lead { border-right: 1px solid var(--band-line); padding-right: clamp(1.5rem, 4vw, 3rem); }
   .lead h1 { font-size: clamp(2.2rem, 4vw, 2.9rem); }
   .lead .italic { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.3; margin: 1rem 0 0; }
   .pitch .btn { margin-top: 0.5rem; }
@@ -144,7 +144,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
 
   .craft-pic { position: relative; }
   .craft-pic img { width: 100%; height: clamp(320px, 42vw, 600px); object-fit: cover; }
-  .craft-tag { position: absolute; left: 50%; top: 1.75rem; transform: translateX(-50%); margin: 0; background: var(--band); color: #fff; padding: 0.2rem 1.1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.9rem); white-space: nowrap; }
+  .craft-tag { position: absolute; left: 50%; top: 1.75rem; transform: translateX(-50%); margin: 0; background: var(--band); color: var(--ink); padding: 0.2rem 1.1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.9rem); white-space: nowrap; }
   .craft-line { margin: 0; padding: 0.9rem var(--gutter); text-align: center; font-size: 1.15rem; }
 
   .rows { max-width: 1040px; margin: 0 auto; padding-inline: var(--gutter); display: grid; gap: clamp(3rem, 7vw, 5rem); }
@@ -170,7 +170,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
   }
   @media (max-width: 720px) {
     .statement-inner { grid-template-columns: 1fr; }
-    .lead { border-right: 0; padding-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.5); padding-bottom: 1.75rem; }
+    .lead { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--band-line); padding-bottom: 1.75rem; }
     .birds { width: 200px; opacity: 0.35; }
     .row, .row.flip { grid-template-columns: 1fr; }
     .row img, .row.flip img { order: 0; aspect-ratio: 4 / 3; }

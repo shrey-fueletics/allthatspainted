@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
     <div class="cta">
       <h2>Have a wall with a story?</h2>
       <p class="italic">Tell us about your space, your idea, or simply what you are imagining.</p>
-      <a class="btn btn-ghost-light" href="/contact-8">Start a conversation</a>
+      <a class="btn btn-outline" href="/contact-8">Start a conversation</a>
       <ul class="values">
         <li>Hand-made<br />in India</li>
         <li>Collaboration<br />with Indian artisans</li>
@@ -54,18 +54,18 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer { font-size: 0.9rem; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem); border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem); border-bottom: 1px solid var(--band-line); }
   .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
-  .brand img { width: 36px; height: 38px; object-fit: contain; }
+  .brand img { width: 36px; height: 38px; object-fit: contain; filter: invert(1); }
   .brand span { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .contact-btn { border: 1px solid #fff; padding: 0.5rem 0.9rem; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .contact-btn:hover { background: #fff; color: var(--band); }
+  .contact-btn { border: 1px solid var(--ink); padding: 0.5rem 0.9rem; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .site-footer .contact-btn:hover { background: var(--ink); color: #fff; }
 
-  .grid { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
-  .reach { position: relative; min-height: 320px; padding: 1.75rem 2.5rem; border-right: 1px solid rgba(255, 255, 255, 0.22); }
+  .grid { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; border-bottom: 1px solid var(--band-line); }
+  .reach { position: relative; min-height: 320px; padding: 1.75rem 2.5rem; border-right: 1px solid var(--band-line); }
   .reach p { margin-bottom: 0.5rem; }
   .reach a { text-decoration: none; }
-  .art { position: absolute; bottom: 0; pointer-events: none; }
+  .art { position: absolute; bottom: 0; pointer-events: none; filter: invert(1); } /* white line art shown dark on the light footer */
   .parrot { left: 90px; width: 165px; height: auto; }
   .reach :global(.social) { position: relative; z-index: 1; }
   .art-col { position: relative; }
@@ -77,7 +77,7 @@ const year = new Date().getFullYear();
   .cta .btn { padding-inline: 3.5rem; }
   .values { list-style: none; margin: 2.5rem auto 0; padding: 0; max-width: 620px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.4; }
   .values li { padding: 0.4rem; }
-  .values li + li { border-left: 1px solid #fff; }
+  .values li + li { border-left: 1px solid var(--ink); }
 
   .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem); font-size: 0.78rem; }
   .bottom ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
@@ -85,7 +85,7 @@ const year = new Date().getFullYear();
 
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
-    .reach { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); text-align: center; padding-bottom: 1.5rem; }
+    .reach { min-height: 0; border-right: 0; border-bottom: 1px solid var(--band-line); text-align: center; padding-bottom: 1.5rem; }
     .reach :global(.social) { justify-content: center; }
     .parrot, .art-col { display: none; }
     .values { grid-template-columns: 1fr; gap: 0.5rem; }
