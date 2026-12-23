@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import heroDining from '../assets/images/home/hero-dining.jpg';
-import krishnaHero from '../assets/images/projects/krishna-mural/hero.jpg';
 import damaskSilk from '../assets/images/home/damask-silk.jpg';
 import kidsMural from '../assets/images/home/kids-mural.jpg';
 import handIllustrated from '../assets/images/home/hand-illustrated.jpg';
@@ -15,12 +13,20 @@ import HeroSlider from '../components/HeroSlider.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import Testimonials from '../components/Testimonials.astro';
 
-const slides = [
-  { src: heroDining, alt: 'Hand-illustrated lake and palace mural above a dining table', kind: 'Hand-illustrated wallpaper', title: 'Explore our wallpapers', href: '/services-new' },
-  { src: krishnaHero, alt: 'Krishna playing the flute beside a cow', kind: 'Temple mural', title: 'Krishna Leela', href: '/projects/krishna-mural', position: 'center 36%' },
-  { src: damaskSilk, alt: 'Blue hand-woven silk damask', kind: 'ATP Craft Edit', title: 'Hand-woven damask silk', href: '/projects/hand-woven-silk-textile-wallcovering' },
-  { src: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', kind: "Kid's mural", title: 'Walls they grow up with', href: '/projects/animal-park', position: 'center 40%' },
-];
+// Banner slides use each project's own header picture (all 2200 pixels wide, so they stay sharp full-width).
+const slideIds = ['whispers-of-home', 'garden-of-lineage', 'secret-garden', 'animal-park'];
+const all = await getCollection('projects');
+const slides = slideIds
+  .map((id) => all.find((p) => p.id === id))
+  .filter((p) => p?.data.image)
+  .map((p) => ({
+    src: p!.data.image!,
+    alt: p!.data.imageAlt ?? p!.data.title,
+    kind: p!.data.subtitle ?? '',
+    title: p!.data.title,
+    href: `/projects/${p!.id}`,
+    position: p!.data.imagePosition,
+  }));
 
 const steps = [
   ['Story', 'We begin with you. Your space, your story, your inspirations.'],
@@ -44,7 +50,6 @@ const wallpapers = [
 ];
 
 const featuredIds = ['aagamdhara', 'krishna-mural', 'garden-of-lineage', 'secret-garden'];
-const all = await getCollection('projects');
 const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
 ---
 <BaseLayout title="Home">
