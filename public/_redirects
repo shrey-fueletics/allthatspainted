@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects for old Wix addresses that no longer exist.
+# Format: old-path  new-path  status. 301 tells search engines the move is permanent.
+# Every kept page and project already has the same address as on Wix, so it needs no line here.
+
+# Pages dropped in the move
+/services-4              /services-new   301
+/copy-of-projects        /services-new   301
+/inquiry-services-page   /contact-8      301
+
+# The Wix store (sample products and categories) was dropped; send visitors to the Patterns gallery
+/product-page/*          /copy-of-explorations-and-crafts   301
+/category/*              /copy-of-explorations-and-crafts   301
+/cart-page               /   301
+/checkout                /   301
+/thank-you-page          /   301
