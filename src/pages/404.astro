@@ -1,0 +1,30 @@
+---
+// Shown for any address that doesn't exist. Cloudflare Pages serves 404.html
+// with a 404 status, so search engines don't index wrong addresses as the home page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { galleries } from '../data/nav';
+---
+<BaseLayout title="Page not found" description="This page could not be found. Explore murals and wallcoverings by All that's painted.">
+  <section class="container narrow notfound">
+    <p class="eyebrow">Page not found</p>
+    <h1>This wall is still blank.</h1>
+    <p class="italic">The page you were looking for has moved or no longer exists.</p>
+    <p class="actions">
+      <a class="btn" href="/">Go to the home page</a>
+      <a class="btn btn-outline" href="/contact-8">Contact us</a>
+    </p>
+    <h2>Explore our work</h2>
+    <ul>
+      {galleries.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { text-align: center; padding-block: clamp(4rem, 10vw, 7rem); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0.6rem 0 0.4rem; }
+  .italic { font-size: clamp(1.15rem, 2vw, 1.35rem); margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 0 0 3rem; }
+  h2 { font-size: 1.1rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; justify-content: center; }
+</style>
