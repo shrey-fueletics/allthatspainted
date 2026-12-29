@@ -1,15 +1,23 @@
-# Cloudflare Pages redirects for old Wix addresses that no longer exist.
-# Format: old-path  new-path  status. 301 tells search engines the move is permanent.
-# Every kept page and project already has the same address as on Wix, so it needs no line here.
+# Cloudflare Pages redirects. Format: old-path  new-path  status.
+# 301 tells search engines the move is permanent, so Google moves its listing to the new address.
 
-# Pages dropped in the move
-/services-4              /services-new   301
-/copy-of-projects        /services-new   301
-/inquiry-services-page   /contact-8      301
+# Pages renamed on 29 December 2026 (old Wix-style address -> new address)
+/about-4                          /about-us         301
+/team-3                           /process          301
+/contact-8                        /contact-us       301
+/services-new                     /bespoke-murals   301
+/copy-of-explorations-and-crafts  /patterns         301
+/copy-of-seamless-repeat          /kids-murals      301
+/copy-of-murals                   /crafts           301
+
+# Wix pages dropped in the move
+/services-4              /bespoke-murals   301
+/copy-of-projects        /bespoke-murals   301
+/inquiry-services-page   /contact-us       301
 
 # The Wix store (sample products and categories) was dropped; send visitors to the Patterns gallery
-/product-page/*          /copy-of-explorations-and-crafts   301
-/category/*              /copy-of-explorations-and-crafts   301
+/product-page/*          /patterns   301
+/category/*              /patterns   301
 /cart-page               /   301
 /checkout                /   301
 /thank-you-page          /   301

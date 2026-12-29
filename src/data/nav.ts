@@ -1,19 +1,19 @@
 // Main menu, in the same order and with the same URLs as the Wix site.
 // "Projects" opens a sub-menu with the four galleries.
 export const galleries = [
-  { label: 'Bespoke Murals', href: '/services-new', category: 'bespoke-murals' },
-  { label: 'Patterns', href: '/copy-of-explorations-and-crafts', category: 'patterns' },
-  { label: 'Kids Mural', href: '/copy-of-seamless-repeat', category: 'kids-mural' },
-  { label: 'Explorations and Crafts', href: '/copy-of-murals', category: 'explorations-and-crafts' },
+  { label: 'Bespoke Murals', href: '/bespoke-murals', category: 'bespoke-murals' },
+  { label: 'Patterns', href: '/patterns', category: 'patterns' },
+  { label: 'Kids Mural', href: '/kids-murals', category: 'kids-mural' },
+  { label: 'Explorations and Crafts', href: '/crafts', category: 'explorations-and-crafts' },
 ] as const;
 
 export type GalleryCategory = (typeof galleries)[number]['category'];
 
 export const nav = [
-  { label: 'Our Process', href: '/team-3' },
-  { label: 'About', href: '/about-4' },
-  { label: 'Projects', href: '/services-new', children: galleries },
-  { label: 'Contact', href: '/contact-8' },
+  { label: 'Our Process', href: '/process' },
+  { label: 'About', href: '/about-us' },
+  { label: 'Projects', href: '/bespoke-murals', children: galleries },
+  { label: 'Contact', href: '/contact-us' },
 ];
 
 export const legal = [

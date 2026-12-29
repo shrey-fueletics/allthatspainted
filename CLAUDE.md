@@ -12,7 +12,7 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 - `npm run build`: build the static site into `dist/`
 
 ## Structure
-- `src/pages/`: one file per page. File names match the old Wix URLs (for example `team-3.astro` is /team-3), so existing links and Google results keep working. Don't rename them without adding redirects.
+- `src/pages/`: one file per page; the file name is the address (for example `process.astro` is /process). The pages were renamed from their old Wix addresses on 29 December 2026, and `public/_redirects` sends each old address to the new one. When renaming a page, add a 301 line there and update its links (most are in `src/data/nav.ts`).
 - `src/content/projects/`: one Markdown file per project. The file name is the URL slug (/projects/<slug>). `category` decides which gallery page lists it: `bespoke-murals`, `patterns`, `kids-mural` or `explorations-and-crafts`. `order` sorts each gallery.
 - `src/content.config.ts`: the project fields, mirroring the Wix CMS "Projects" collection.
 - `src/data/nav.ts`: main menu, footer links, contact email and phone.

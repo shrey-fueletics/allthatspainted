@@ -37,15 +37,15 @@ const steps = [
 ];
 
 const wallpapers = [
-  { title: 'Hand - Illustrated Wallpaper', img: handIllustrated, alt: 'Illustrated wallpaper behind a table set with flowers and fruit', href: '/services-new',
+  { title: 'Hand - Illustrated Wallpaper', img: handIllustrated, alt: 'Illustrated wallpaper behind a table set with flowers and fruit', href: '/bespoke-murals',
     text: ['With our made-to-order process, we help realise your vision beginning with a conversation and ending it with something made just for you. Every wallpaper is conceived from scratch and is hand-illustrated with care and precision, guided entirely by your brief, and designed to outlast trends.'] },
   { title: 'Hand - Embroidered Wallpaper', img: handEmbroidered, alt: 'Close-up of a hand-embroidered flower on wallpaper', href: '/projects/garden-of-lineage',
     text: ['Our hand-embroidered wallpapers take each design one step further. Every stitch is applied by hand and each thread carefully chosen for each project to complement the illustration, the colour, and the feeling of the space. The result is a depth and richness that no print alone can replicate.'] },
   { title: 'Temple Mural', img: templeMural, alt: 'A fine brush painting the border of a temple mural', href: '/projects/aagamdhara',
     text: ['A temple space is unlike any other. It carries devotion, memory, and generations of belief within a single room. Our temple murals are conceived with the same reverence — deeply researched, rooted in the iconography and visual language of the tradition, and hand-illustrated from scratch for the family and the faith they belong to.'] },
-  { title: 'Hand - Woven Damask Silk Wallcovering', img: damaskSilk, alt: 'Blue woven silk damask with a peacock feather motif', href: '/copy-of-murals',
+  { title: 'Hand - Woven Damask Silk Wallcovering', img: damaskSilk, alt: 'Blue woven silk damask with a peacock feather motif', href: '/crafts',
     text: ['Part of our <strong><em>ATP Craft Edit</em></strong>, these wallcoverings bring one of the oldest textile traditions from Banaras into the contemporary interiors. Each piece is woven to order on the loom — silk threads shifting with the light, revealing a depth of texture that paint or print simply cannot achieve.', 'Colour, pattern, and scale guided entirely by your brief.'] },
-  { title: "Kid's Mural", img: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', href: '/copy-of-seamless-repeat',
+  { title: "Kid's Mural", img: kidsMural, alt: 'Two children exploring their illustrated bedroom wall', href: '/kids-murals',
     text: ["A child's room deserves more than decoration. Our kids' murals are built from their world, their obsessions, their favourite stories, and their sense of wonder. All hand-illustrated into a space that invites them in, sparks curiosity, and makes the room entirely theirs. Every detail is placed with intention, turning a wall into something they'll explore, return to, and grow with."] },
 ];
 
@@ -66,7 +66,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
       <div class="pitch">
         <p>Every project begins with a blank surface and an idea. We research, draw, compose, craft and refine until the story feels right for the space.</p>
         <p>No catalogue.<br />No two walls alike.</p>
-        <a class="btn" href="/contact-8">Enquire now</a>
+        <a class="btn" href="/contact-us">Enquire now</a>
       </div>
     </div>
   </section>
@@ -84,7 +84,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
         </li>
       ))}
     </ol>
-    <p class="process-link"><a href="/team-3">See how a project runs, step by step</a></p>
+    <p class="process-link"><a href="/process">See how a project runs, step by step</a></p>
   </section>
 
   <section class="craft cream">
@@ -114,7 +114,7 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
   <section class="featured container">
     <div class="featured-head">
       <h2 class="section-title">Selected Projects</h2>
-      <a href="/services-new">View all projects →</a>
+      <a href="/bespoke-murals">View all projects →</a>
     </div>
     <ProjectGrid projects={featured} />
   </section>
