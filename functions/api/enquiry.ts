@@ -5,7 +5,7 @@
 //   RESEND_API_KEY        (secret, required)  API key from Resend.
 //   TURNSTILE_SECRET_KEY  (secret, optional)  Turns on the Cloudflare Turnstile spam check.
 //                                             Set it together with PUBLIC_TURNSTILE_SITE_KEY.
-//   ENQUIRY_TO            (optional)  Where enquiries go. Default info@allthatspainted.com.
+//   ENQUIRY_TO            (optional)  Where enquiries go; separate several addresses with commas. Default info@allthatspainted.com.
 //   ENQUIRY_FROM          (optional)  Sender. Must be on a domain verified in Resend.
 //                                     Default "All that's painted website <enquiries@allthatspainted.com>".
 
@@ -90,7 +90,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: env.ENQUIRY_FROM || DEFAULT_FROM,
-        to: [env.ENQUIRY_TO || DEFAULT_TO],
+        to: (env.ENQUIRY_TO || DEFAULT_TO).split(',').map((a) => a.trim()).filter(Boolean),
         reply_to: values.email,
         subject: `New enquiry from ${name}`,
         html: emailHtml(values, attachments.length),
