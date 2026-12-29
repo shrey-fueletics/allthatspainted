@@ -24,6 +24,7 @@ Static website for allthatspainted.com, a studio making story-led murals and wal
 - Planned host: Cloudflare Pages, deploying from the `main` branch (build command `npm run build`, output `dist`).
 - The domain is registered at GoDaddy, which also runs its DNS. Email uses Google Workspace (MX record), so leave MX records untouched when switching DNS.
 - The contact form posts to `/api/enquiry`, a Cloudflare Pages Function (`functions/api/enquiry.ts`) that emails info@allthatspainted.com through Resend. It only runs on Cloudflare, not in `npm run dev`. Settings in Cloudflare Pages: `RESEND_API_KEY` (secret, required); `TURNSTILE_SECRET_KEY` plus the build variable `PUBLIC_TURNSTILE_SITE_KEY` turn on the spam check; `ENQUIRY_TO` (one address, or several separated by commas) and `ENQUIRY_FROM` are optional.
+- Analytics: PostHog (organization "All Thats Painted", project allthatspainted.com, US cloud). Turned on by the build variable `PUBLIC_POSTHOG_KEY` in Cloudflare Pages; without it there is no cookie banner and nothing is tracked. `src/scripts/analytics.ts` starts PostHog opted out with no storage, and `src/components/CookieBanner.astro` opts in only when a visitor clicks Accept. The contact form records `enquiry_sent` with the project kind only.
 
 ## Migration status
 - Done: skeleton with every kept page and all 11 project pages as placeholders.

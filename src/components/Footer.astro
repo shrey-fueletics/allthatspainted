@@ -5,6 +5,7 @@ import peacock from '../assets/images/site/footer-peacock.png';
 import { contact, galleries, legal, telHref } from '../data/nav';
 import SocialIcons from './SocialIcons.astro';
 const year = new Date().getFullYear();
+const analytics = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
 ---
 <footer class="site-footer band">
   <div class="top">
@@ -46,6 +47,7 @@ const year = new Date().getFullYear();
       <ul>
         {galleries.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
         {legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {analytics && <li><button type="button" class="cookie-link" data-cookie-settings>Cookie settings</button></li>}
       </ul>
     </nav>
     <p>© {year} All that's painted</p>
@@ -82,6 +84,7 @@ const year = new Date().getFullYear();
   .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem); font-size: 0.78rem; }
   .bottom ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
   .bottom p { margin: 0; }
+  .cookie-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
