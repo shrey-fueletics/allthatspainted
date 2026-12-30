@@ -166,12 +166,8 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
 
   .craft-pic { position: relative; }
   .craft-pic img { width: 100%; height: clamp(320px, 42vw, 600px); object-fit: cover; }
-  /* The clip is portrait (9:16), so on wider screens it sits as a tall panel on the right of the
-     photo instead of being stretched (and blurred) across the whole band. */
-  .craft-video { position: absolute; top: 0; bottom: 0; right: clamp(1rem, 6vw, 6rem); height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25); opacity: 0; transition: opacity 0.6s; }
-  @media (max-width: 700px) {
-    .craft-video { inset: 0; right: 0; width: 100%; aspect-ratio: auto; box-shadow: none; }
-  }
+  /* The clip fills the whole band like the photo, cropped to fit. */
+  .craft-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
   .craft-video.playing { opacity: 1; }
   .craft-tag { position: absolute; left: 50%; top: 1.75rem; transform: translateX(-50%); margin: 0; background: var(--band); color: var(--ink); padding: 0.2rem 1.1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.9rem); white-space: nowrap; }
   .craft-line { margin: 0; padding: 0.9rem var(--gutter); text-align: center; font-size: 1.15rem; }
