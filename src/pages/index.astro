@@ -90,6 +90,9 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
   <section class="craft cream">
     <div class="craft-pic">
       <Image src={craft} alt="An artist's hand painting a figure in fine detail" widths={[640, 1024, 1440, 2000]} sizes="100vw" />
+      {/* Time-lapse of hand-illustration, from the old Wix home page. The photo shows until it plays,
+          and stays for visitors who prefer reduced motion. */}
+      <video class="craft-video" data-src="/videos/made-by-hand.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <p class="craft-tag">Made by Hand. Built from Scratch</p>
     </div>
     <p class="craft-line italic">From the first sketch to the final stroke — every step is done by hand, with care and intention.</p>
@@ -122,6 +125,25 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
   <Testimonials />
 </BaseLayout>
 
+<script>
+  // Load and play the craft time-lapse only when it scrolls into view, and never for
+  // visitors who ask for reduced motion: they keep seeing the still photo.
+  const video = document.querySelector<HTMLVideoElement>('.craft-video');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    video.addEventListener('playing', () => video.classList.add('playing'), { once: true });
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          if (!video.src) video.src = video.dataset.src!;
+          video.play().catch(() => {});
+        } else if (video.src) {
+          video.pause();
+        }
+      }
+    }, { rootMargin: '200px' }).observe(video);
+  }
+</script>
+
 <style>
   .statement { position: relative; overflow: hidden; }
   .birds { position: absolute; bottom: -30px; width: 340px; opacity: 0.5; pointer-events: none; filter: invert(1); } /* white line art shown dark on the light band */
@@ -144,6 +166,13 @@ const featured = featuredIds.map((id) => all.find((p) => p.id === id)).filter((p
 
   .craft-pic { position: relative; }
   .craft-pic img { width: 100%; height: clamp(320px, 42vw, 600px); object-fit: cover; }
+  /* The clip is portrait (9:16), so on wider screens it sits as a tall panel on the right of the
+     photo instead of being stretched (and blurred) across the whole band. */
+  .craft-video { position: absolute; top: 0; bottom: 0; right: clamp(1rem, 6vw, 6rem); height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25); opacity: 0; transition: opacity 0.6s; }
+  @media (max-width: 700px) {
+    .craft-video { inset: 0; right: 0; width: 100%; aspect-ratio: auto; box-shadow: none; }
+  }
+  .craft-video.playing { opacity: 1; }
   .craft-tag { position: absolute; left: 50%; top: 1.75rem; transform: translateX(-50%); margin: 0; background: var(--band); color: var(--ink); padding: 0.2rem 1.1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.9rem); white-space: nowrap; }
   .craft-line { margin: 0; padding: 0.9rem var(--gutter); text-align: center; font-size: 1.15rem; }
 
