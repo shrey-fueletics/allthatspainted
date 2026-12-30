@@ -1,4 +1,4 @@
-// Main menu, in the same order and with the same URLs as the Wix site.
+// Main menu. Contact is reached through the Enquire button that Header.astro adds after these.
 // "Projects" opens a sub-menu with the four galleries.
 export const galleries = [
   { label: 'Bespoke Murals', href: '/bespoke-murals', category: 'bespoke-murals' },
@@ -13,7 +13,6 @@ export const nav = [
   { label: 'Our Process', href: '/process' },
   { label: 'About', href: '/about-us' },
   { label: 'Projects', href: '/bespoke-murals', children: galleries },
-  { label: 'Contact', href: '/contact-us' },
 ];
 
 export const legal = [
